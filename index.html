@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#a9c9f4" />
+  <meta name="description" content="大好きな人へ、みんなの想いをしゃぼん玉にのせて。" />
+  <title>Bubble of Love ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="scene">
+    <div class="sky-glow"></div>
+    <header class="topbar">
+      <a class="brand" href="/">Bubble of Love <span>♡</span></a>
+      <button class="write-button" id="openForm">✎ メッセージを書く</button>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">A SKY FULL OF LOVE</p>
+      <h1 id="eventTitle">Happy Birthday ♡</h1>
+      <p id="eventSubtitle">あなたに出会えてよかった。たくさんの愛を空いっぱいに。</p>
+    </section>
+
+    <section class="bubble-field" id="bubbleField" aria-label="みんなからのお祝いメッセージ">
+      <div class="empty-state" id="emptyState">
+        <span>🫧</span>
+        <p>最初のしゃぼん玉を浮かべよう</p>
+        <button class="text-button" id="emptyWrite">メッセージを届ける ♡</button>
+      </div>
+    </section>
+
+    <footer class="bottom-bar">
+      <div class="count-pill">♡ <strong id="messageCount">0</strong><span> messages</span></div>
+      <p>Every bubble carries a little love.</p>
+      <button class="sound-button" id="motionToggle" aria-label="動きを一時停止">Ⅱ</button>
+    </footer>
+  </main>
+
+  <dialog id="messageDialog">
+    <form id="messageForm" class="message-form">
+      <button type="button" class="close-button" id="closeForm" aria-label="閉じる">×</button>
+      <p class="eyebrow">SEND YOUR LOVE</p>
+      <h2>想いをしゃぼん玉に 🫧</h2>
+      <label>お名前 <span>（匿名でもOK）</span>
+        <input id="nickname" maxlength="20" placeholder="例：ゆき / 匿名" />
+      </label>
+      <label>メッセージ
+        <textarea id="message" maxlength="140" rows="4" required placeholder="お誕生日おめでとう！いつも幸せをありがとう♡"></textarea>
+      </label>
+      <p class="form-note">140文字以内で入力してください。投稿すると、みんなの画面に公開されます。</p>
+      <p class="error" id="formError" role="alert"></p>
+      <button class="submit-button" id="submitButton" type="submit">しゃぼん玉を飛ばす ♡</button>
+    </form>
+  </dialog>
+
+  <dialog id="bubbleDialog" class="bubble-dialog">
+    <button type="button" class="close-button" id="closeBubble" aria-label="閉じる">×</button>
+    <p class="eyebrow">A LITTLE LOVE FOR YOU</p>
+    <p class="bubble-dialog-message" id="bubbleDialogMessage"></p>
+    <p class="bubble-dialog-name" id="bubbleDialogName"></p>
+    <span class="bubble-heart">♡</span>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="/src.js"></script>
+</body>
+</html>
